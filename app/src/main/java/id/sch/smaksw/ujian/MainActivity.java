@@ -58,6 +58,7 @@ public class MainActivity extends Activity {
 
     private WebView web;
     private View guard;
+    private View cornerLeft, cornerRight;
     private TextView guardText;
     private SharedPreferences prefs;
     private boolean ujianMode;
@@ -102,8 +103,10 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         // Area ketuk rahasia (paling atas, transparan).
-        root.addView(buildCorner(Gravity.TOP | Gravity.START, false));
-        root.addView(buildCorner(Gravity.TOP | Gravity.END, true));
+        cornerLeft = buildCorner(Gravity.TOP | Gravity.START, false);
+        cornerRight = buildCorner(Gravity.TOP | Gravity.END, true);
+        root.addView(cornerLeft);
+        root.addView(cornerRight);
 
         setContentView(root);
 
@@ -242,6 +245,19 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public boolean isUjian() {
             return ujianMode;
+        }
+
+        /** Halaman bisa mematikan area ketuk pojok sementara (mis. saat bar password terbuka). */
+        @JavascriptInterface
+        public void setCornersEnabled(final boolean enabled) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    int v = enabled ? View.VISIBLE : View.GONE;
+                    if (cornerLeft != null) cornerLeft.setVisibility(v);
+                    if (cornerRight != null) cornerRight.setVisibility(v);
+                }
+            });
         }
 
         /** true hanya jika HP dalam mode dering normal (bukan senyap / getar) dan volume media tidak 0. */
