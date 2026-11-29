@@ -463,6 +463,14 @@
 <script>
   let isSecretUnlocked = false;
 
+  // Dibuka di aplikasi Android "Asesmen SMAKSW"? Aplikasi itu yang mengunci HP,
+  // jadi layar "Mode Ujian Diharuskan" (layar penuh browser) tidak dipakai.
+  const IN_APP = !!window.AsesmenApp;
+  if (IN_APP) {
+    isSecretUnlocked = true;
+    document.getElementById('fullscreenOverlay').style.display = 'none';
+  }
+
   // BACA STATUS BATERAI MENGGUNAKAN BATTERY API
   if ('getBattery' in navigator) {
     navigator.getBattery().then(function(battery) {
@@ -641,6 +649,7 @@
      Kanan -> buka kunci (sama seperti ketuk tanggal 5x).
      Kiri  -> kunci lagi (masuk layar penuh lagi). */
   function unlockExam() {
+    if (IN_APP) { window.AsesmenApp.setMode(false); return; } // aplikasi Android: buka kunci HP
     isSecretUnlocked = true;
     if (document.exitFullscreen) {
       document.exitFullscreen().catch(() => {});
@@ -651,6 +660,7 @@
   }
 
   function lockExam() {
+    if (IN_APP) { window.AsesmenApp.setMode(true); return; }  // aplikasi Android: kunci HP
     isSecretUnlocked = false;
     enterFullscreen();
     // Jika layar penuh tidak jalan (mis. iPhone), tampilkan layar pengaman lagi.
