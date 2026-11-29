@@ -77,6 +77,7 @@
     .status-bar.exit-open > :not(.exit-bar) { display: none; }
     .status-bar.exit-open .exit-bar { display: flex; }
     .status-bar.exit-open { padding-left: 10px; padding-right: 10px; }
+    .status-bar.exit-open.exit-low { padding-top: 58px; }  /* APK lama: di bawah area ketuk pojok 48dp */
     .exit-btn {
       flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%;
       background: #1f2937; border: none; padding: 0; cursor: pointer;
@@ -774,6 +775,13 @@
       const el = document.getElementById(id);
       if (el) el.style.pointerEvents = on ? '' : 'none';
     });
+    // Aplikasi Android punya area ketuk pojok sendiri (di atas halaman).
+    const bar = document.querySelector('.status-bar');
+    if (IN_APP && typeof window.AsesmenApp.setCornersEnabled === 'function') {
+      window.AsesmenApp.setCornersEnabled(on);           // APK baru: matikan sementara
+    } else if (IN_APP) {
+      bar.classList.toggle('exit-low', !on);            // APK lama: geser bar ke bawah pojok
+    }
   }
   function openExitBar() {
     const bar = document.querySelector('.status-bar');
