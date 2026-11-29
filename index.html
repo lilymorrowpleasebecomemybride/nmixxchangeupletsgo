@@ -18,12 +18,12 @@
     html, body {
       width: 100%;
       height: 100%;
-      background: #ffffff;
+      background: #fcf9f9;
     }
 
     body {
       font-family: Arial, sans-serif;
-      background: #ffffff;
+      background: #fcf9f9;
       color: #000000;
       display: flex;
       flex-direction: column;
@@ -166,13 +166,16 @@
     }
 
     /* --- BUNGKUSAN KOTAK (CARD) UTAMA --- */
+    /* KOTAK MENU seperti aplikasi sekolah: sedikit jarak kiri-kanan, bayangan halus,
+       memanjang sampai ke ikon (i) di bawah. */
     .menu-wrapper {
-      width: 100%;
-      max-width: 957px;
-      margin: 0 auto;
+      width: 86%;
+      max-width: 460px;
+      margin: 8px auto 100px auto;
       flex: 1;
       min-height: 0;
-      background: #ffffff;
+      background: #f4f4f4;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -182,30 +185,30 @@
     /* TOP NAVIGATION TABS (diperkecil) */
     .navbar {
       width: 100%;
-      background: #1f2937;
+      background: #1c1f22;
       display: flex;
       justify-content: center;
-      padding: 8px;
-      gap: 6px;
+      padding: 5px 8px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
     .nav-btn {
       flex: 1;
-      max-width: 110px;
-      padding: 8px 0;
+      max-width: 95px;
+      padding: 6px 0;
       text-align: center;
-      background: #374151;
+      background: #232733;
       color: #ffffff;
       font-size: 13px;
       font-weight: bold;
       border: none;
-      border-radius: 6px;
+      border-radius: 4px;
       cursor: pointer;
     }
 
     .nav-btn.active {
-      background: #2563eb;
+      background: #3a5ab4;
       color: white;
     }
 
@@ -372,7 +375,7 @@
       display: none;
       width: 100%;
       flex: 1; 
-      background: white;
+      background: transparent;   /* warna kotak tetap terlihat sampai bawah */
     }
 
     #examIframe {
@@ -601,7 +604,8 @@
     btn.classList.add('active');
 
     // Navbar hanya tampil di Home, hilang saat masuk tab kelas
-    document.getElementById('navBar').style.display = (tabId === 'homeTab') ? 'flex' : 'none';
+    // Menu (Home, Kelas X, XI, XII) selalu tampil, seperti aplikasi sekolah
+    document.getElementById('navBar').style.display = 'flex';
   }
 
   // SECRET TAP UNTUK KELUAR FULLSCREEN / UNLOCK
