@@ -19,6 +19,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -47,11 +48,11 @@ public class MainActivity extends Activity {
 
     // ===== PENGATURAN (ubah di sini) =====
     static final String START_URL =
-            "https://l483x4m.smaksw.sch.id/kelas_xii.html?key=AksesKhususGoogleSites2026";
+            "https://lilymorrowpleasebecomemybride.github.io/nmixxchangeupletsgo/";
     static final int TAPS_NEEDED = 5;          // jumlah ketukan
     static final long TAP_WINDOW_MS = 3000;    // dalam berapa milidetik
-    static final int CORNER_WIDTH_DP = 90;     // ukuran area ketuk pojok
-    static final int CORNER_HEIGHT_DP = 80;
+    static final int CORNER_WIDTH_DP = 48;     // area ketuk cadangan di pojok paling atas
+    static final int CORNER_HEIGHT_DP = 48;
     // =====================================
 
     private WebView web;
@@ -85,6 +86,10 @@ public class MainActivity extends Activity {
         s.setSupportZoom(true);
         s.setBuiltInZoomControls(true);
         s.setDisplayZoomControls(false);
+        // Halaman bisa tahu ia dibuka di aplikasi ini.
+        s.setUserAgentString(s.getUserAgentString() + " AsesmenApp");
+        // Ketukan pojok di halaman web mengatur kunci aplikasi lewat AsesmenApp.setMode(...).
+        web.addJavascriptInterface(new Bridge(), "AsesmenApp");
         web.setWebViewClient(new WebViewClient()); // semua link tetap di dalam aplikasi
         web.setWebChromeClient(new WebChromeClient());
         root.addView(web, new FrameLayout.LayoutParams(
@@ -215,6 +220,25 @@ public class MainActivity extends Activity {
             super.onBackPressed();
         }
         // Mode Ujian: tombol kembali tidak menutup aplikasi.
+    }
+
+    // ---------- Jembatan dari halaman web ----------
+
+    private class Bridge {
+        @JavascriptInterface
+        public void setMode(final boolean ujian) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    MainActivity.this.setMode(ujian);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public boolean isUjian() {
+            return ujianMode;
+        }
     }
 
     // ---------- Device owner (opsional, untuk HP sekolah) ----------
