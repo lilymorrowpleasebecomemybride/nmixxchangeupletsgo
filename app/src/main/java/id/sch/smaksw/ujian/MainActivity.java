@@ -142,7 +142,7 @@ public class MainActivity extends Activity {
         } catch (Exception ignored) {
         }
         guard.setVisibility(View.GONE);
-        showSystemBars();
+        hideSystemBars(); // status bar Android tetap disembunyikan di Mode Bebas juga
     }
 
     private boolean isLocked() {
@@ -182,6 +182,7 @@ public class MainActivity extends Activity {
             lockApp();
         } else {
             guard.setVisibility(View.GONE);
+            hideSystemBars();
         }
     }
 
@@ -199,9 +200,9 @@ public class MainActivity extends Activity {
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
-        if (hasFocus && ujianMode) {
+        if (hasFocus) {
             hideSystemBars();
-            checkGuardSoon();
+            if (ujianMode) checkGuardSoon();
         }
     }
 
@@ -327,11 +328,6 @@ public class MainActivity extends Activity {
                         | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
                         | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                         | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
-    }
-
-    @SuppressWarnings("deprecation")
-    private void showSystemBars() {
-        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_VISIBLE);
     }
 
     private int dp(int v) {
