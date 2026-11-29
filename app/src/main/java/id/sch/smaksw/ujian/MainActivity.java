@@ -7,6 +7,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.media.AudioManager;
 import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Bundle;
@@ -241,6 +242,15 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public boolean isUjian() {
             return ujianMode;
+        }
+
+        /** true hanya jika HP dalam mode dering normal (bukan senyap / getar) dan volume media tidak 0. */
+        @JavascriptInterface
+        public boolean isSoundOn() {
+            AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+            if (am == null) return false;
+            return am.getRingerMode() == AudioManager.RINGER_MODE_NORMAL
+                    && am.getStreamVolume(AudioManager.STREAM_MUSIC) > 0;
         }
     }
 
