@@ -66,12 +66,12 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Blokir screenshot / rekam layar, dan layar tetap menyala.
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE
-                | WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        // Layar tetap menyala.
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         prefs = getSharedPreferences("asesmen", MODE_PRIVATE);
         ujianMode = prefs.getBoolean("ujian", true); // mulai di Mode Ujian
+        setScreenshotAllowed(!ujianMode);
 
         setupDeviceOwnerIfPossible();
 
@@ -128,6 +128,7 @@ public class MainActivity extends Activity {
     }
 
     private void lockApp() {
+        setScreenshotAllowed(false); // Mode Ujian: screenshot & rekam layar diblokir
         try {
             if (!isLocked()) startLockTask();
         } catch (Exception ignored) {
@@ -137,6 +138,7 @@ public class MainActivity extends Activity {
     }
 
     private void unlockApp() {
+        setScreenshotAllowed(true); // Mode Bebas: boleh screenshot
         try {
             if (isLocked()) stopLockTask();
         } catch (Exception ignored) {
@@ -328,6 +330,14 @@ public class MainActivity extends Activity {
                         | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
                         | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                         | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+    }
+
+    private void setScreenshotAllowed(boolean allowed) {
+        if (allowed) {
+            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        } else {
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        }
     }
 
     private int dp(int v) {
