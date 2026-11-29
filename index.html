@@ -604,8 +604,8 @@
     btn.classList.add('active');
 
     // Navbar hanya tampil di Home, hilang saat masuk tab kelas
-    // Menu (Home, Kelas X, XI, XII) selalu tampil, seperti aplikasi sekolah
-    document.getElementById('navBar').style.display = 'flex';
+    // Menu (Home, Kelas X, XI, XII) hanya tampil di Home; hilang saat masuk halaman kelas
+    document.getElementById('navBar').style.display = (tabId === 'homeTab') ? 'flex' : 'none';
   }
 
   // SECRET TAP UNTUK KELUAR FULLSCREEN / UNLOCK
